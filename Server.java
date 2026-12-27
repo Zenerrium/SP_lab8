@@ -13,7 +13,6 @@ public class Server {
         OutputStream outputStream = clientSocket.getOutputStream(); // выходной поток данных к клиенту
         System.out.println("Новое соединение: " + clientSocket.getInetAddress().toString()); // вывод IP-адреса клиента
         int request;
-        
         while ((request = inputStream.read()) != -1) { // читаем по 1 байту от клиента. Если он разорвёт соединение, вернётся -1 и цикл завершится
             System.out.println("прислал клиент: " + request);
             outputStream.write(++request); // увеличиваем request на 1 и отправляем клиенту
