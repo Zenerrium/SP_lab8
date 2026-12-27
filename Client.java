@@ -11,10 +11,9 @@ class Client {
         int response = 1;
         outputStream.write(response); // отправляем серверу ответ 1
         System.out.println("отправлено серверу: " + response);
-        // ждём ответы от сервера, если он пришлёт 10 и больше, то прерываем цикл
-        while ((response = inputStream.read()) != -1) {
+        while ((response = inputStream.read()) != -1) { // ждём ответы от сервера
             System.out.println("прислал сервер: " + response);
-            if (response >= 10) {
+            if (response >= 10) { //если сервер пришлёт 10 и больше, то прерываем цикл
                 break;
             }
             outputStream.write(response++);
